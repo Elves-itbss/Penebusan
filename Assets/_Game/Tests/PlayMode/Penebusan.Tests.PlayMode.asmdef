@@ -1,0 +1,8 @@
+{
+    "name": "Penebusan.Tests.PlayMode",
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ],
+    "includePlatforms": [],
+    "autoReferenced": false
+}
