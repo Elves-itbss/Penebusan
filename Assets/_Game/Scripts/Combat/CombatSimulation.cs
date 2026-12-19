@@ -9,6 +9,10 @@ namespace Penebusan.Combat
         public const int BufferTicks = 6;
         public const float HalfArena = 8f;
         private const float Gravity = -9.81f;
+        public const int RetakDuration = 180;
+        private readonly bool retakGuard;
+        private readonly bool awardEnergy;
+        private readonly bool unlimitedHealth;
 
         public sealed class Fighter
         {
@@ -23,36 +27,45 @@ namespace Penebusan.Combat
             internal int actionableTick;
             internal bool connected;
             internal Command attack;
+            internal bool guardPressed;
+            internal bool guardPressLatched;
+            internal int parryUntil;
 
             public Vector2 Position { get; internal set; }
             public int Facing { get; internal set; }
             public FighterState State { get; internal set; }
             public int Health { get; internal set; }
+            public int MaxHealth { get; internal set; }
+            public bool CanParry { get; internal set; }
+            public bool IsParrying { get; internal set; }
             public int Energy { get; internal set; }
+            public int RetakStacks { get; internal set; }
+            public int RetakExpiresAt { get; internal set; }
+            public bool GuardBroken { get; internal set; }
             public Move CurrentMove => definition.GetMove(attack);
             public Rect Body => new Rect(Position.x - definition.Width / 2f, Position.y,
                 definition.Width, definition.Height);
             public Rect Hurtbox => new Rect(Body.x, Body.y, Body.width,
                 crouch && supported && State != FighterState.Attack ? Body.height * 0.65f : Body.height);
-            public Rect Hitbox
-            {
-                get
-                {
-                    float reach = CurrentMove.range;
-                    return new Rect(Position.x + (Facing < 0 ? -reach : 0),
-                        Position.y + 0.45f, reach, 0.95f);
-                }
-            }
+            public Rect Hitbox => AttackBounds(CurrentMove, Facing);
+            internal Rect AttackBounds(Move move, int facing) => new Rect(
+                Position.x + (facing < 0 ? -move.range : 0), Position.y + 0.45f, move.range, 0.95f);
         }
 
-        public CombatSimulation(FighterDefinition first, FighterDefinition second, float separation = 6f)
+        public CombatSimulation(FighterDefinition first, FighterDefinition second, float separation = 6f,
+            bool retakGuard = false, bool awardEnergy = true, int rafaelTier = 0, bool unlimitedHealth = false)
         {
+            this.retakGuard = retakGuard;
+            this.awardEnergy = awardEnergy;
+            this.unlimitedHealth = unlimitedHealth;
             float minimum = (first.Width + second.Width) / 2f;
             float maximum = HalfArena - Mathf.Max(first.Width, second.Width) / 2f;
             float spawn = Mathf.Clamp(separation / 2f, minimum / 2f, maximum);
-            First = new Fighter { definition = first, Health = first.MaxHealth,
+            int firstHealth = first.MaxHealth + 40 * rafaelTier;
+            First = new Fighter { definition = first, Health = firstHealth, MaxHealth = firstHealth,
+                CanParry = rafaelTier >= 1,
                 Position = new Vector2(-spawn, 0f), Facing = 1 };
-            Second = new Fighter { definition = second, Health = second.MaxHealth,
+            Second = new Fighter { definition = second, Health = second.MaxHealth, MaxHealth = second.MaxHealth,
                 Position = new Vector2(spawn, 0f), Facing = -1 };
         }
 
@@ -67,6 +80,7 @@ namespace Penebusan.Combat
             fighter.horizontal = Mathf.Clamp(horizontal, -1, 1);
             fighter.crouch = crouch;
             fighter.guard = guard;
+            if (!guard) fighter.guardPressLatched = false;
         }
 
         public void Press(Fighter fighter, Command command)
@@ -74,16 +88,37 @@ namespace Penebusan.Combat
             fighter.bufferedUntil[(int)command] = Tick + BufferTicks;
         }
 
+        public void PressGuard(Fighter fighter)
+        {
+            if (fighter.guardPressLatched) return;
+            fighter.guardPressLatched = true;
+            fighter.guardPressed = true;
+        }
+
         public bool IsActive(Fighter fighter) => fighter.State == FighterState.Attack
             && fighter.CurrentMove.IsActive(Tick - fighter.actionStart);
+
+        internal bool CanActNextTick(Fighter fighter) => !Finished && fighter.State != FighterState.KO
+            && CanAct(fighter, Tick + 1);
+
+        internal bool CanAttackNextTick(Fighter attacker, Fighter defender, Command command)
+        {
+            if (!CanActNextTick(attacker) || (!attacker.supported && command != Command.Kick)) return false;
+            int facing = attacker.Position.x == defender.Position.x ? attacker.Facing
+                : attacker.Position.x < defender.Position.x ? 1 : -1;
+            return InRange(attacker, defender, command, facing);
+        }
 
         public void Step()
         {
             if (Finished) return;
 
             Tick++;
+            if (First.RetakStacks > 0 && Tick >= First.RetakExpiresAt)
+                First.RetakStacks = 0;
             Decide(First, Second);
             Decide(Second, First);
+            First.guardPressed = Second.guardPressed = false;
             MoveBodies();
             Face(First, Second);
             Face(Second, First);
@@ -109,20 +144,26 @@ namespace Penebusan.Combat
             fighter.Facing = fighter.Position.x < other.Position.x ? 1 : -1;
         }
 
+        private static bool CanAct(Fighter fighter, int tick) => tick >= fighter.actionableTick
+            && (fighter.State != FighterState.Attack || tick - fighter.actionStart >= fighter.CurrentMove.Duration);
+
         private void Decide(Fighter fighter, Fighter other)
         {
-            if (fighter.State == FighterState.Attack && Tick - fighter.actionStart < fighter.CurrentMove.Duration)
-                return;
-            if (Tick < fighter.actionableTick) return;
+            if (!CanAct(fighter, Tick)) return;
 
+            fighter.GuardBroken = false;
             fighter.State = FighterState.Idle;
             Face(fighter, other);
             if (fighter.supported && fighter.guard)
             {
+                if (fighter.CanParry && fighter.guardPressed) fighter.parryUntil = Tick + 8;
+                fighter.IsParrying = Tick < fighter.parryUntil;
                 fighter.State = FighterState.Guard;
                 return;
             }
 
+            fighter.IsParrying = false;
+            fighter.parryUntil = 0;
             if (fighter.supported && Consume(fighter, Command.Jump))
             {
                 fighter.verticalSpeed = fighter.definition.JumpSpeed;
@@ -235,28 +276,52 @@ namespace Penebusan.Combat
         private bool Contacts(Fighter attacker, Fighter defender)
         {
             if (!IsActive(attacker) || attacker.connected) return false;
-            if (attacker.attack == Command.Throw && (!attacker.supported || !defender.supported)) return false;
+            return InRange(attacker, defender, attacker.attack, attacker.Facing);
+        }
 
-            float distance = (defender.Position.x - attacker.Position.x) * attacker.Facing;
-            return distance >= 0f && distance <= attacker.CurrentMove.range
-                && attacker.Hitbox.Overlaps(defender.Hurtbox);
+        private static bool InRange(Fighter attacker, Fighter defender, Command command, int facing)
+        {
+            if (command == Command.Throw && (!attacker.supported || !defender.supported)) return false;
+            Move move = attacker.definition.GetMove(command);
+            float distance = (defender.Position.x - attacker.Position.x) * facing;
+            return distance >= 0f && distance <= move.range
+                && attacker.AttackBounds(move, facing).Overlaps(defender.Hurtbox);
         }
 
         private void ApplyHit(Fighter attacker, Fighter defender, bool guarding)
         {
             attacker.connected = true;
             Move move = attacker.CurrentMove;
+            if (guarding && defender.IsParrying && attacker.attack != Command.Throw)
+            {
+                defender.IsParrying = false;
+                defender.parryUntil = 0;
+                attacker.actionableTick = Tick + 31;
+                attacker.State = FighterState.Hitstun;
+                return;
+            }
             bool blocked = guarding && attacker.attack != Command.Throw;
-            int damage = blocked ? Mathf.Max(1, Mathf.RoundToInt(move.damage * 0.1f)) : move.damage;
-            defender.Health = Mathf.Max(0, defender.Health - damage);
-            if (!blocked)
+            bool appliesRetak = retakGuard && attacker == Second;
+            int priorStacks = appliesRetak ? defender.RetakStacks : 0;
+            int damage = blocked ? Mathf.Max(1, Mathf.RoundToInt(move.damage * (priorStacks + 1) / 10f)) : move.damage;
+            if (!unlimitedHealth) defender.Health = Mathf.Max(0, defender.Health - damage);
+            if (awardEnergy && !blocked)
             {
                 attacker.Energy = Mathf.Min(100, attacker.Energy + 10);
                 defender.Energy = Mathf.Min(100, defender.Energy + 5);
             }
-            defender.actionableTick = Tick + (blocked ? 10 : move.stun) + 1;
+            bool fifthHit = appliesRetak && priorStacks == 4;
+            if (appliesRetak)
+            {
+                defender.RetakStacks = fifthHit ? 0 : priorStacks + 1;
+                defender.RetakExpiresAt = fifthHit ? 0 : Tick + RetakDuration;
+            }
+            defender.GuardBroken = fifthHit && blocked;
+            defender.IsParrying = false;
+            defender.parryUntil = 0;
+            defender.actionableTick = Tick + (fifthHit ? 40 : blocked ? 10 : move.stun) + 1;
             defender.State = defender.Health == 0 ? FighterState.KO
-                : blocked ? FighterState.Blockstun : FighterState.Hitstun;
+                : blocked && !fifthHit ? FighterState.Blockstun : FighterState.Hitstun;
         }
     }
 }

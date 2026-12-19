@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57e3353ceab22094c84ed77a60599f7d, type: 3}
+  m_Name: ND_StageOne
+  m_EditorClassIdentifier: 
+  opening:
+  - speaker: Malam Tanpa Lonceng
+    dialogue: Warga Santa Oslo jatuh sakit. Elena dan Lia pun melemah saat kalung
+      Tears of the Withered King menyerap energi kehidupan di desa.
+    portrait: {fileID: 21300000, guid: 4a99ca8d70b91d64fbc57a759acb8c8e, type: 3}
+    background: {fileID: 21300000, guid: 4a99ca8d70b91d64fbc57a759acb8c8e, type: 3}
+    portraitTint: {r: 0.35, g: 0.4, b: 0.48, a: 1}
+    backgroundTint: {r: 0.11, g: 0.18, b: 0.23, a: 1}
+  - speaker: Narator
+    dialogue: Morwen datang untuk merebut kembali kalung itu. Ia membantai keluarga
+      Rafael, menyegel kekuatannya, lalu membiarkannya hidup.
+    portrait: {fileID: 21300000, guid: 4a99ca8d70b91d64fbc57a759acb8c8e, type: 3}
+    background: {fileID: 21300000, guid: 4a99ca8d70b91d64fbc57a759acb8c8e, type: 3}
+    portraitTint: {r: 0.51, g: 0.4, b: 0.48, a: 1}
+    backgroundTint: {r: 0.11, g: 0.18, b: 0.23, a: 1}
+  - speaker: Desa yang Membara
+    dialogue: Rafael terbangun di antara puing, lemah dan terluka. Pengikut Morwen
+      membakar sisa desa untuk menghapus jejak pembantaian.
+    portrait: {fileID: 21300000, guid: 4a99ca8d70b91d64fbc57a759acb8c8e, type: 3}
+    background: {fileID: 21300000, guid: 4a99ca8d70b91d64fbc57a759acb8c8e, type: 3}
+    portraitTint: {r: 0.66999996, g: 0.4, b: 0.48, a: 1}
+    backgroundTint: {r: 0.11, g: 0.18, b: 0.23, a: 1}
+  grezhEntry:
+  - speaker: Narator
+    dialogue: Rafael mengalahkan Pengikut Morwen. Di tengah puing, ia melihat Grezh,
+      algojo Morwen.
+    portrait: {fileID: 21300000, guid: 4a99ca8d70b91d64fbc57a759acb8c8e, type: 3}
+    background: {fileID: 21300000, guid: 4a99ca8d70b91d64fbc57a759acb8c8e, type: 3}
+    portraitTint: {r: 0.35, g: 0.4, b: 0.48, a: 1}
+    backgroundTint: {r: 0.27, g: 0.14, b: 0.16, a: 1}
+  - speaker: Grezh, Sang Algojo
+    dialogue: Grezh membawa The Dual Slayer Blade. Pedang gandanya mengikis pertahanan
+      lawan.
+    portrait: {fileID: 21300000, guid: 4a99ca8d70b91d64fbc57a759acb8c8e, type: 3}
+    background: {fileID: 21300000, guid: 4a99ca8d70b91d64fbc57a759acb8c8e, type: 3}
+    portraitTint: {r: 0.51, g: 0.4, b: 0.48, a: 1}
+    backgroundTint: {r: 0.27, g: 0.14, b: 0.16, a: 1}
+  conclusion:
+  - speaker: Narator
+    dialogue: Saat Grezh kalah, bola cahaya keluar dari tubuhnya dan masuk ke Rafael.
+      Tangkisan Suci kembali. Rafael sadar kekuatannya terbagi di antara para bawahan
+      Morwen.
+    portrait: {fileID: 21300000, guid: 4a99ca8d70b91d64fbc57a759acb8c8e, type: 3}
+    background: {fileID: 21300000, guid: 4a99ca8d70b91d64fbc57a759acb8c8e, type: 3}
+    portraitTint: {r: 0.35, g: 0.4, b: 0.48, a: 1}
+    backgroundTint: {r: 0.12, g: 0.23, b: 0.19, a: 1}
+  - speaker: Stage 1 complete
+    dialogue: Kembali ke menu untuk mencoba Tangkisan Suci di Training. Akhir dari
+      prototipe Stage 1.
+    portrait: {fileID: 21300000, guid: 4a99ca8d70b91d64fbc57a759acb8c8e, type: 3}
+    background: {fileID: 21300000, guid: 4a99ca8d70b91d64fbc57a759acb8c8e, type: 3}
+    portraitTint: {r: 0.51, g: 0.4, b: 0.48, a: 1}
+    backgroundTint: {r: 0.12, g: 0.23, b: 0.19, a: 1}

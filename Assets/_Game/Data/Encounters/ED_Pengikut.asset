@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33c97c50f8a43a041b16b1fe246d5697, type: 3}
+  m_Name: ED_Pengikut
+  m_EditorClassIdentifier: 
+  encounterId: stage1-pengikut
+  opponentName: Pengikut Morwen
+  opponentPrefab: {fileID: 4494695434157489847, guid: 9a51700854011cb438715381455ff912, type: 3}
+  rafael: {fileID: 11400000, guid: 6affafd5940a3a14ea6f4d31afd17001, type: 2}
+  initialAbilityTier: 0
+  decisionIntervalTicks: 36
+  guardChancePercent: 15
+  seed: 1
+  retakGuard: 0
+  roundSeconds: 150
+  winsRequired: 1
+  unlocksTangkisanSuci: 0

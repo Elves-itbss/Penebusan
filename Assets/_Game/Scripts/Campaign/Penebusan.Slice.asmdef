@@ -1,0 +1,5 @@
+{
+    "name": "Penebusan.Slice",
+    "rootNamespace": "Penebusan",
+    "references": ["Penebusan.Combat", "UnityEngine.UI"]
+}

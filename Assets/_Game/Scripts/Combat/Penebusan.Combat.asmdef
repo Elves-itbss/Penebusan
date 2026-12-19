@@ -1,4 +1,5 @@
 {
     "name": "Penebusan.Combat",
-    "rootNamespace": "Penebusan.Combat"
+    "rootNamespace": "Penebusan.Combat",
+    "references": ["UnityEngine.UI"]
 }

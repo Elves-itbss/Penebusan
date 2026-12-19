@@ -1,5 +1,6 @@
 {
     "name": "Penebusan.Tests.PlayMode",
+    "references": ["Penebusan.Slice", "Penebusan.Combat", "UnityEngine.UI"],
     "optionalUnityReferences": [
         "TestAssemblies"
     ],
