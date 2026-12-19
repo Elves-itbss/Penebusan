@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c6b20df4fe13c45b3459e669c26ea6, type: 3}
+  m_Name: FD_GrayboxFighter
+  m_EditorClassIdentifier: 
+  maxHealth: 800
+  width: 0.8
+  height: 2
+  walkSpeed: 4
+  retreatSpeed: 3
+  jumpSpeed: 6.5
+  light:
+    damage: 40
+    startup: 8
+    active: 3
+    recovery: 12
+    stun: 16
+    range: 1.3
+  heavy:
+    damage: 90
+    startup: 18
+    active: 4
+    recovery: 24
+    stun: 22
+    range: 1.5
+  kick:
+    damage: 60
+    startup: 12
+    active: 4
+    recovery: 18
+    stun: 18
+    range: 1.6
+  throwMove:
+    damage: 120
+    startup: 10
+    active: 2
+    recovery: 30
+    stun: 24
+    range: 0.9

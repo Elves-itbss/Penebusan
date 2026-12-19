@@ -1,0 +1,7 @@
+{
+    "name": "Penebusan.Tests.Combat",
+    "references": ["Penebusan.Combat"],
+    "includePlatforms": ["Editor"],
+    "optionalUnityReferences": ["TestAssemblies"],
+    "autoReferenced": false
+}
