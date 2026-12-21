@@ -34,6 +34,7 @@ namespace Penebusan.Combat
             public Vector2 Position { get; internal set; }
             public int Facing { get; internal set; }
             public FighterState State { get; internal set; }
+            internal bool MovedWhileWalking { get; set; }
             public int Health { get; internal set; }
             public int MaxHealth { get; internal set; }
             public bool CanParry { get; internal set; }
@@ -119,6 +120,8 @@ namespace Penebusan.Combat
             Decide(First, Second);
             Decide(Second, First);
             First.guardPressed = Second.guardPressed = false;
+            float firstX = First.Position.x;
+            float secondX = Second.Position.x;
             MoveBodies();
             Face(First, Second);
             Face(Second, First);
@@ -136,7 +139,14 @@ namespace Penebusan.Combat
 
             if (First.Health == 0) Winner = Second;
             else if (Second.Health == 0) Winner = First;
+
+            First.MovedWhileWalking = IsGroundedWalk(First, firstX);
+            Second.MovedWhileWalking = IsGroundedWalk(Second, secondX);
         }
+
+        private static bool IsGroundedWalk(Fighter fighter, float previousX) =>
+            fighter.State == FighterState.Walk && fighter.supported &&
+            Mathf.Abs(fighter.Position.x - previousX) > 0.0001f;
 
         private static void Face(Fighter fighter, Fighter other)
         {

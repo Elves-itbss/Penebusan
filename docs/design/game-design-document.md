@@ -1,8 +1,8 @@
 # PENEBUSAN
 
-## Game Design Document • Phase 10 • v1.0.0 — Approved • 19 December 2026
+## Game Design Document • Phase 10 • v1.1.0 — Approved • 19 December 2026
 
-Status: APPROVED DESIGN BASELINE — 19 December 2026\. Owner approved GDD-01 through GDD-09 (9/9), without exceptions. \[S\] identifies Story Bible values, \[A\] prior architecture or owner decisions, and \[P\] approved initial design proposals, subject to playtesting and explicit deferrals. Separate execution approval is required. The Story Bible remains unchanged.
+Status: APPROVED DESIGN BASELINE (v1.1.0 revision approved 2026-12-20) — 19 December 2026\. Owner approved GDD-01 through GDD-09 (9/9), without exceptions. \[S\] identifies Story Bible values, \[A\] prior architecture or owner decisions, and \[P\] approved initial design proposals, subject to playtesting and explicit deferrals. Separate execution approval is required. The Story Bible remains unchanged.
 
 References: Story Bible \| [Approved architecture register](https://docs.google.com/document/d/1TxYIm9H0tMnr92m6h_oUlGJHizZuol2OcZOoPCQM41g/edit). In case of conflict, the explicit owner correction DQ-02 takes priority; the approved GDD resolves other ambiguities within its stated scope.
 
@@ -47,12 +47,12 @@ Core loop: Main Menu → Story → narrative → duel(s) → result → story/po
 
 # 4\. Move list and frame data
 
-At the approved 60 Hz simulation rate, one tick \= 1/60 s. Startup / active / recovery values are in ticks. Damage and timings below are Story Bible values; heavy interpretation and activation costs are draft proposals. No cancel system beyond explicit combo routes.
+At the approved 60 Hz simulation rate, one tick \= 1/60 s. Startup / active / recovery values are in ticks. The approved moveset and controls remain in effect. Rafael Heavy Attack uses the v1.1.0 base damage of 60. No cancel system beyond explicit combo routes.
 
 | Move / input \[P\] | Damage | Startup/active/recovery | Unlock | Energy \[P\] |
 | :---- | :---- | :---- | :---- | :---- |
 | Light / J | 40 | 8 / 3 / 12 | Start | 0 |
-| Heavy / K | 90 | 18 / 4 / 24 | Start | 0 |
+| Heavy / K | 60 | 18 / 4 / 24 | Start | 0 |
 | Kick / L | 60 | 12 / 4 / 18 | Start | 0 |
 | Throw / I | 120 | 10 / 2 / 30 | Start | 0 |
 | Parry / U | 0 | 8 window; 30 stun | Lv 1 | 0 |
@@ -61,7 +61,7 @@ At the approved 60 Hz simulation rate, one tick \= 1/60 s. Startup / active / re
 | Sayap / S+O | 130 | 12 / 6 / 28 | Lv 3 | 35 |
 | Penghakiman / P | 320 | 20 / 8 / 40 | Prime | 75 |
 
-\[P\] The source “Lompat” damage 90 and 18/4/24 are treated as K heavy attack; W jump itself does not deal damage. Basic J → J → J uses a buffered next attack after recovery (no guaranteed combo until tested); advanced J → W → aerial L, with aerial L using kick data. I remains throw, not a jump modifier. Begin with a six-tick input buffer and a 12-tick combo continuation window; later tune hitstun and tracking. No extra cancel routes without approval.
+\[P\] K uses Heavy Attack timing 18/4/24; W jump itself does not deal damage. Basic J → J → J uses a buffered next attack after recovery (no guaranteed combo until tested); advanced J → W → aerial L, with aerial L using kick data. I remains throw, not a jump modifier. Begin with a six-tick input buffer and a 12-tick combo continuation window; later tune hitstun and tracking. No extra cancel routes without approval.
 
 # 5\. Combat resolution and resource rules
 
@@ -79,7 +79,7 @@ At the approved 60 Hz simulation rate, one tick \= 1/60 s. Startup / active / re
 
 ## Stage 2 — Kapel Garda Suci
 
-\[S\] Follower teaches parry; Zlorath scripted defeat has 1500 HP and 90 seconds, no retry/progression unlock. Bisikan Hampa triggers every 15 seconds for 3 seconds. \[P\] Use control reversal of A/D as the signature effect (omit conflicting slow/damage reduction initially); successful parry clears active reversal. Prevent Zlorath from dropping below 1 HP in this scripted duel; only Rafael KO or time expiry produces narrative defeat, then save. Stage 5 version is winnable.
+\[S\] Follower teaches parry; Zlorath scripted defeat has 1500 HP and 90 seconds, no retry/progression unlock. Bisikan Hampa slows movement and attack speed for 3 seconds every 15 seconds. A successful parry clears it. Slow magnitude is deferred. \[P\] Prevent Zlorath from dropping below 1 HP in this scripted duel; only Rafael KO or time expiry produces narrative defeat, then save. Stage 5 version is winnable.
 
 ## Stage 3 — Rawa Berkabut
 
@@ -87,15 +87,15 @@ At the approved 60 Hz simulation rate, one tick \= 1/60 s. Startup / active / re
 
 ## Stage 4 — Ruang Cermin
 
-\[S\] Bayangan Rafael copies available moves and counters after three repetitions. \[P\] Third consecutive same completed attack triggers one telegraphed counter opportunity; different move resets history. Mirror does not possess the necklace automatically, so no Godaan Kalung-triggered stack or regeneration from Rafael. Post-victory attack-speed benefit is unspecified: propose no separate global modifier in slice; evaluate a 10% startup/recovery reduction after Stage 4 later, not an approved value.
+\[S\] Bayangan Rafael copies available moves and counters after three repetitions. \[P\] Third consecutive same completed attack triggers one telegraphed counter opportunity; different move resets history. Mirror does not possess the necklace automatically, so no Godaan Kalung-triggered stack or regeneration from Rafael. An attack-speed increase is planned after Stage 4. Its magnitude is deferred.
 
 ## Stage 5 — Kastil dan Altar Morwen
 
-\[S\] Zlorath rematch uses slower AI, grants control-reversal immunity (Pembersihan Pikiran). Aldric raises two corpses on round start and every 20 seconds, contact 40 damage, one strike destroys, Tebasan Cahaya clears all; victory grants chip immunity. \[P\] Each corpse damages once and despawns on contact, existing summons cleared at round end. Simultaneous corpse hits evaluated individually.
+\[S\] Zlorath rematch uses slower AI, grants Pembersihan Pikiran, which provides immunity to Bisikan Hampa. Aldric raises two corpses on round start and every 20 seconds, contact 40 damage, one strike destroys, Tebasan Cahaya clears all; victory grants chip immunity. \[P\] Each corpse damages once and despawns on contact, existing summons cleared at round end. Simultaneous corpse hits evaluated individually.
 
 \[S\] Morwen (180s, one round) uses projectiles, teleport and healing life drain. At ≤50% HP, trigger prime transformation once: Rafael refills to 1050 HP, energy 100, \+20% damage, P unlocked; Morwen becomes more aggressive. \[P\] Pause simulation during cutscene; preserve Morwen's remaining HP; prevent skipping phase on a threshold-crossing hit. Morwen KO after transformation is victory; Rafael KO retries from pre-prime duel start. Timeout follows ordinary HP% rule except Morwen must be defeated to advance: proposed timeout retry if Morwen still alive.
 
-\[S\] Mezoth (240s, one round) drains 10 energy per landed attack, heals 50% of damage dealt. Mikael Gauge 0–100, \+8 per landed attack, no blocked gain, decay 5/sec after 2s of inactivity. Full gauge activates sword 10s, doubles damage and disables drain. P finisher valid below 35% HP while sword active; if sword expires first, gauge resets and boss heals 5% max HP. Rafael KO or timeout retry. \[P\] Inactivity counts from last landed hit; while sword active, gauge locked, drain/heal effect fully disabled; heal capped at max. Mezoth cannot drop below 1 HP except valid finisher impact; P otherwise uses normal ultimate if unlocked and funded. Finisher costs no Holy Energy and requires hit within 4-unit range. At 120s elapsed reduce Mezoth incoming damage mitigation from proposed 20% to 0%; no other hidden defense rule. Revisit balance and exact defense model before Stage 5 implementation.
+\[S\] Mezoth (240s, one round) drains 10 energy per landed attack, heals 50% of damage dealt. Mikael Gauge 0–100, \+8 per landed attack, no blocked gain, decay 5/sec after 3 seconds of inactivity. Full gauge activates sword 10s, doubles damage and disables drain. P finisher valid below 35% HP while sword active; if sword expires first, gauge resets and boss heals 5% max HP. Rafael KO or Mezoth encounter timeout triggers retry of that encounter. \[P\] Inactivity counts from last landed hit; while sword active, gauge locked, drain/heal effect fully disabled; heal capped at max. Mezoth cannot drop below 1 HP except valid finisher impact; P otherwise uses normal ultimate if unlocked and funded. Finisher costs no Holy Energy and requires hit within 4-unit range. At 120s elapsed reduce Mezoth incoming damage mitigation from proposed 20% to 0%; no other hidden defense rule. Revisit balance and exact defense model before Stage 5 implementation.
 
 # 7\. AI, presentation and persistence
 
@@ -106,6 +106,22 @@ At the approved 60 Hz simulation rate, one tick \= 1/60 s. Startup / active / re
 \[A\] Reusable Combat and Narrative scenes, Training dedicated. Configurable arena and fighter assets, simulation-driven animation; placeholder sprites/UI/SFX first. Art direction original dark fantasy: ruined village, chapel, foggy swamp, mirror chamber, castle, altar; original character silhouettes, low-overhead sprites and effects. Final asset dimensions/PPU, art style, animation sheets, music and boss-specific tuning to be approved separately. No proprietary assets.
 
 \[A\] Local versioned JSON progress, save automatically after boss resolution and Stage 5 encounter checkpoints. \[P\] Save after scripted defeat; first campaign start creates initial checkpoint. On successful non-boss duel save encounter entry (including carryover HP) so retry/resume starts there; do not save during active round. Record completed steps, next encounter ID, power tier, unlocks/prime, entry HP where applicable, schema version and completion flag; no mid-fight state. New Story replaces progress only after confirmation. Training is available after initial campaign start, uses unlocked moves and unlimited HP, never changes save or unlocks. After epilogue unlocks remain. Define corruption recovery tests before release.
+
+## Approved storyline asset inventory (v1.1.0)
+
+Rafael has carried the dormant Mikael Holy Sword. The following entries specify required visuals.
+
+| Asset | Required visuals |
+| --- | --- |
+| Mikael Holy Sword | Dormant, awakened, and prime forms |
+| The Dual Slayer Blade | Paired swords |
+| Oceanic Strings | Wide-string guitar |
+| Virulent Greed | Curved serrated cleaver and meat fork |
+| Aldric | Holy Guard Sword |
+| Morwen follower | Sword and torch |
+| Tears of the Withered King Necklace | Necklace |
+
+Canonical names: **Zlorath (Void Binder)**, **Mezoth (Abyssal Butcher)**, and **Desira (The Sinister Siren)**.
 
 # 8\. Delivery plan and Stage 1 acceptance
 
@@ -124,9 +140,9 @@ Owner decision: “approve all”, 19 December 2026\. All nine items below are A
 - [ ] GDD-03 — APPROVED: Combat resolution: resource awards, guard/parry, hitstun/blockstun, round reset, pause, timeout and non-boss round rules.
 - [ ] GDD-04 — APPROVED: DQ-02 NPC-only correction stays locked; proposed narrative-only handling until NPC seizure and effect details are authored; no Rafael necklace system.
 - [ ] GDD-05 — APPROVED: Stage 1 Grezh stacks/chip/expiry/guard break; follower tutorial, no parry until reward; prototype AI cadence.
-- [ ] GDD-06 — APPROVED: DQ-06/09 Stage 2 scripted loss and reversal; Stage 3 carryover and fog; Stage 4 counter and deferred attack-speed modifier.
+- [ ] GDD-06 — APPROVED: DQ-06/09 Stage 2 scripted loss and Bisikan Hampa (effect revised in v1.1.0); Stage 3 carryover and fog; Stage 4 counter and deferred attack-speed modifier.
 - [ ] GDD-07 — APPROVED: DQ-05 Stage 5 Aldric, Morwen transformation/timeout, Mezoth weakness, sword gauge and finisher rules; future boss-specific balancing deferred.
 - [ ] GDD-08 — APPROVED: Checkpoint boundaries, retry semantics, Training access and persistence; proposed resolution/performance tests and UI scope (DQ-09/10/11).
 - [ ] GDD-09 — APPROVED: Three implementation batches, Stage 1 vertical slice first, placeholder assets and acceptance criteria; no further gameplay or Git changes without separate execution approval.
 
-Explicit deferrals: NPC possession effect details, post-Stage 4 attack-speed modifier, later enemy tuning, art/asset specifications, full input remapping/gamepad/Versus, minimum supported hardware and measured input latency. Approval of this baseline does not certify balance or performance.
+Explicit deferrals: NPC possession effect details, Bisikan Hampa slow magnitude, post-Stage 4 attack-speed increase magnitude, later enemy tuning, remaining art specifications beyond the approved asset inventory, full input remapping/gamepad/Versus, minimum supported hardware and measured input latency. Approval of this baseline does not certify balance or performance.

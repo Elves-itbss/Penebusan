@@ -1,5 +1,6 @@
 using NUnit.Framework;
 using Penebusan.Combat;
+using UnityEditor;
 using UnityEngine;
 
 namespace Penebusan.Tests.Combat
@@ -63,13 +64,16 @@ namespace Penebusan.Tests.Combat
         }
 
         [TestCase(Command.Light, 8, 3, 12, 40, 16)]
-        [TestCase(Command.Heavy, 18, 4, 24, 90, 22)]
+        [TestCase(Command.Heavy, 18, 4, 24, 60, 22)]
         [TestCase(Command.Kick, 12, 4, 18, 60, 18)]
         [TestCase(Command.Throw, 10, 2, 30, 120, 24)]
         public void MovePhasesAndDamageAreExactAndHitOnlyOnce(
             Command command, int startup, int active, int recovery, int damage, int stun)
         {
-            var sim = new CombatSimulation(definition, definition, 0.85f);
+            var rafael = AssetDatabase.LoadAssetAtPath<FighterDefinition>(
+                "Assets/_Game/Data/Fighters/FD_GrayboxFighter.asset");
+            Assert.That(rafael, Is.Not.Null);
+            var sim = new CombatSimulation(rafael, definition, 0.85f);
             sim.Press(sim.First, command);
             Advance(sim, startup);
             Assert.That(sim.Second.Health, Is.EqualTo(800));

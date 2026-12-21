@@ -8,12 +8,18 @@ namespace Penebusan.Combat
         [SerializeField] private SpriteRenderer body;
         [SerializeField] private SpriteRenderer facingMarker;
         [SerializeField] private SpriteRenderer hitbox;
+        [SerializeField] private MonoBehaviour visualController;
         public FighterDefinition Definition => definition;
         public bool IsConfigured => definition && body && facingMarker && hitbox;
 
         public void Show(CombatSimulation simulation, CombatSimulation.Fighter fighter)
         {
             transform.position = fighter.Position;
+            if (visualController is IFighterVisualController visual)
+            {
+                visual.SetFacing(fighter.Facing);
+                visual.SetMoving(!simulation.Finished && fighter.MovedWhileWalking);
+            }
             Rect hurtbox = fighter.Hurtbox;
             body.transform.localPosition = new Vector3(0f, hurtbox.height / 2f, 0f);
             body.transform.localScale = new Vector3(hurtbox.width, hurtbox.height, 1f);
