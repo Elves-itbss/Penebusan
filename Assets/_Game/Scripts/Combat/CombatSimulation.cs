@@ -7,6 +7,7 @@ namespace Penebusan.Combat
         public const int TickRate = 60;
         public const float TickSeconds = 1f / TickRate;
         public const int BufferTicks = 6;
+        public const int ParryWindowTicks = 8;
         public const float HalfArena = 8f;
         private const float Gravity = -9.81f;
         public const int RetakDuration = 180;
@@ -25,6 +26,8 @@ namespace Penebusan.Combat
             internal bool supported = true;
             internal int actionStart;
             internal int actionableTick;
+            internal int hitstunStartTick;
+            internal int lastParrySuccessTick = -1;
             internal bool connected;
             internal Command attack;
             internal bool guardPressed;
@@ -166,7 +169,7 @@ namespace Penebusan.Combat
             Face(fighter, other);
             if (fighter.supported && fighter.guard)
             {
-                if (fighter.CanParry && fighter.guardPressed) fighter.parryUntil = Tick + 8;
+                if (fighter.CanParry && fighter.guardPressed) fighter.parryUntil = Tick + ParryWindowTicks;
                 fighter.IsParrying = Tick < fighter.parryUntil;
                 fighter.State = FighterState.Guard;
                 return;
@@ -304,9 +307,11 @@ namespace Penebusan.Combat
             Move move = attacker.CurrentMove;
             if (guarding && defender.IsParrying && attacker.attack != Command.Throw)
             {
+                defender.lastParrySuccessTick = Tick;
                 defender.IsParrying = false;
                 defender.parryUntil = 0;
                 attacker.actionableTick = Tick + 31;
+                attacker.hitstunStartTick = Tick;
                 attacker.State = FighterState.Hitstun;
                 return;
             }
@@ -332,6 +337,7 @@ namespace Penebusan.Combat
             defender.actionableTick = Tick + (fifthHit ? 40 : blocked ? 10 : move.stun) + 1;
             defender.State = defender.Health == 0 ? FighterState.KO
                 : blocked && !fifthHit ? FighterState.Blockstun : FighterState.Hitstun;
+            if (defender.State == FighterState.Hitstun) defender.hitstunStartTick = Tick;
         }
     }
 }

@@ -9,16 +9,25 @@ namespace Penebusan.Combat
         [SerializeField] private SpriteRenderer facingMarker;
         [SerializeField] private SpriteRenderer hitbox;
         [SerializeField] private MonoBehaviour visualController;
+        private CombatSimulation visualSimulation;
         public FighterDefinition Definition => definition;
         public bool IsConfigured => definition && body && facingMarker && hitbox;
 
-        public void Show(CombatSimulation simulation, CombatSimulation.Fighter fighter)
+        public void Show(CombatSimulation simulation, CombatSimulation.Fighter fighter,
+            bool victor = false, bool paused = false)
         {
             transform.position = fighter.Position;
             if (visualController is IFighterVisualController visual)
             {
+                bool reset = visualSimulation != simulation;
+                visualSimulation = simulation;
                 visual.SetFacing(fighter.Facing);
-                visual.SetMoving(!simulation.Finished && fighter.MovedWhileWalking);
+                visual.SetMoving(!simulation.Finished && !victor && fighter.MovedWhileWalking);
+                bool interrupted = simulation.Finished || victor || reset ||
+                    (fighter.State != FighterState.Idle && fighter.State != FighterState.Walk &&
+                     fighter.State != FighterState.Airborne);
+                visual.SetJump(fighter.supported, fighter.verticalSpeed, interrupted, simulation.Tick);
+                visual.SetCombatPose(new FighterVisualState(fighter, simulation.Tick, victor, paused, reset));
             }
             Rect hurtbox = fighter.Hurtbox;
             body.transform.localPosition = new Vector3(0f, hurtbox.height / 2f, 0f);

@@ -191,8 +191,12 @@ namespace Penebusan.Combat
 
         private void DrawFight()
         {
-            first.Show(simulation, simulation.First);
-            second.Show(simulation, simulation.Second);
+            bool roundEnded = match != null && match.Result != RoundEnd.None;
+            bool firstWon = roundEnded ? match.RafaelWonRound : simulation.Winner == simulation.First;
+            bool secondWon = roundEnded ? !match.RafaelWonRound : simulation.Winner == simulation.Second;
+            bool presentationPaused = match != null ? match.Paused : paused;
+            first.Show(simulation, simulation.First, firstWon, presentationPaused);
+            second.Show(simulation, simulation.Second, secondWon, presentationPaused);
             float top = Mathf.Max(4f, Mathf.Max(simulation.First.Body.yMax, simulation.Second.Body.yMax) + 0.5f);
             arenaCamera.transform.position = new Vector3(0f, (top - 1f) / 2f, -10f);
             arenaCamera.orthographicSize = Mathf.Max((top + 1f) / 2f,
